@@ -1,7 +1,7 @@
 object Form3: TForm3
   Left = 0
   Top = 0
-  Caption = 'Form3'
+  Caption = #26085#12398#20986#26085#12398#20837#12426#12464#12521#12501
   ClientHeight = 732
   ClientWidth = 1074
   Color = clBtnFace
