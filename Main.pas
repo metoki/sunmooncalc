@@ -56,6 +56,7 @@ type
     RadioButton1: TRadioButton;
     RadioButton2: TRadioButton;
     EditSuninfo: TEdit;
+    MenuGraph: TMenuItem;
 
     procedure ButtonSunRiseSetClick(Sender: TObject);
     procedure X1Click(Sender: TObject);
@@ -70,6 +71,7 @@ type
     procedure N2Click(Sender: TObject);
     procedure RadioButton1Click(Sender: TObject);
     procedure RadioButton2Click(Sender: TObject);
+    procedure MenuGraphClick(Sender: TObject);
   private
     { Private 宣言 }
     FMapUrl:TMapUrl;
@@ -87,7 +89,7 @@ var
   Form1: TForm1;
 
 implementation
- uses UConvert,UConsts,USunRiseSet,CalcForm;
+ uses UConvert,UConsts,USunRiseSet,CalcForm, GraphForm;
 {$R *.dfm}
 
 
@@ -174,6 +176,12 @@ begin
   frm := TForm2.Create(nil);
   frm.Show;
 
+end;
+
+// グラフフォームを表示
+procedure TForm1.MenuGraphClick(Sender: TObject);
+begin
+  Form3.Show;
 end;
 
 procedure TForm1.RadioButton1Click(Sender: TObject);
