@@ -2,7 +2,7 @@ object Form1: TForm1
   Left = 0
   Top = 0
   Action = FileExit1
-  Caption = #22825#20307#20301#32622#35336#31639
+  Caption = #26085#12398#20986#26085#12398#20837#12426#35336#31639
   ClientHeight = 923
   ClientWidth = 1032
   Color = clBtnFace
@@ -129,12 +129,12 @@ object Form1: TForm1
       Font.Style = []
       HeaderInfo.DaysOfWeekFont.Charset = DEFAULT_CHARSET
       HeaderInfo.DaysOfWeekFont.Color = clRed
-      HeaderInfo.DaysOfWeekFont.Height = -9
+      HeaderInfo.DaysOfWeekFont.Height = -4
       HeaderInfo.DaysOfWeekFont.Name = 'Segoe UI'
       HeaderInfo.DaysOfWeekFont.Style = []
       HeaderInfo.Font.Charset = DEFAULT_CHARSET
       HeaderInfo.Font.Color = clWindowText
-      HeaderInfo.Font.Height = -9
+      HeaderInfo.Font.Height = -4
       HeaderInfo.Font.Name = 'Segoe UI'
       HeaderInfo.Font.Style = []
       HeaderInfo.OnDrawDayOfWeek = CalendarView1DrawDayOfWeek
@@ -247,6 +247,10 @@ object Form1: TForm1
       object N2: TMenuItem
         Caption = #35336#31639#12501#12457#12540#12512
         OnClick = N2Click
+      end
+      object MenuGraph: TMenuItem
+        Caption = #12464#12521#12501
+        OnClick = MenuGraphClick
       end
     end
   end

@@ -6,7 +6,8 @@ uses
   UConsts in 'UConsts.pas',
   UConvert in 'UConvert.pas',
   USunRiseSet in 'USunRiseSet.pas',
-  CalcForm in 'CalcForm.pas' {Form2};
+  CalcForm in 'CalcForm.pas' {Form2},
+  GraphForm in 'GraphForm.pas' {Form3};
 
 {$R *.res}
 
@@ -16,5 +17,6 @@ begin
   Application.CreateForm(TForm1, Form1);
   Application.CreateForm(TForm2, Form2);
   Application.CreateForm(TForm2, Form2);
+  Application.CreateForm(TForm3, Form3);
   Application.Run;
 end.
