@@ -42,6 +42,7 @@ type
     function DayToX(DayIndex: Double): Integer;
     function HourToY(Hour: Double): Integer;
     function TryGetLocation(out Lat, Lon: Double): Boolean;
+    function DayLengthHour(Day: Integer): Double;
     procedure UpdateMinMax;
     procedure DrawAxes;
     procedure DrawSunRiseSet(cv: TCanvas);
@@ -73,6 +74,8 @@ const
   COLOR_SUNSET     = TColor($00C05000); // 日の入り（青）
   COLOR_RISE_MIN   = TColor($00308000); // 日の出が最小の日（緑）
   COLOR_RISE_MAX   = TColor($00A00090); // 日の出が最大の日（紫）
+  COLOR_LENGTH_MIN = TColor($00404040); // 昼間時間が最小の日（濃い灰）
+  COLOR_LENGTH_MAX = TColor($004000D0); // 昼間時間が最大の日（赤）
   TIME_ZONE_JST    = 9.0;               // 日本標準時(UTC+9)
 
 constructor TForm3.Create(AOwner: TComponent);
@@ -256,6 +259,17 @@ begin
     Hour := Hour - HOURS_PER_DAY;
 end;
 
+// 昼間時間（日の出から日の入りまで）。白夜の日は24時間、極夜の日は0時間とする
+function TForm3.DayLengthHour(Day: Integer): Double;
+begin
+  case FResults[Day].Kind of
+    sePolarDay:   Result := HOURS_PER_DAY;
+    sePolarNight: Result := 0;
+  else
+    Result := (FResults[Day].Sunset - FResults[Day].Sunrise) * HOURS_PER_DAY;
+  end;
+end;
+
 // 表示中の1年の日の出・日の入り・昼間時間の最小値と最大値を表示し、
 // その日付を見出しに添える。該当する日がない項目は空欄にする
 procedure TForm3.UpdateMinMax;
@@ -321,15 +335,7 @@ begin
       AddValue(itSunrise, h);
     if EventHour(day, False, h) then
       AddValue(itSunset, h);
-
-    // 昼間時間は、白夜の日を24時間、極夜の日を0時間とする
-    case FResults[day].Kind of
-      sePolarDay:   h := HOURS_PER_DAY;
-      sePolarNight: h := 0;
-    else
-      h := (FResults[day].Sunset - FResults[day].Sunrise) * HOURS_PER_DAY;
-    end;
-    AddValue(itDayLength, h);
+    AddValue(itDayLength, DayLengthHour(day));
   end;
 
   // 最小値
@@ -390,26 +396,26 @@ var
     end;
   end;
 
-  // 日の出が最小（または最大）の日に、日の出から日の入りまでの直線を引く
-  procedure DrawSunriseExtreme(IsMin: Boolean; Color: TColor);
+  // 指定日に、日の出から日の入りまでの直線を引く
+  procedure DrawDayLine(DayIndex: Integer; Color: TColor);
   var
-    day, bestDay, x: Integer;
-    h, rise, sunset: Double;
+    x: Integer;
+    rise, sunset: Double;
   begin
-    bestDay := -1;
-    rise := 0;
-    for day := 0 to High(FResults) do
-      if EventHour(day, True, h) and
-         ((bestDay < 0) or (IsMin and (h < rise)) or (not IsMin and (h > rise))) then
-      begin
-        bestDay := day;
-        rise := h;
-      end;
-    if (bestDay < 0) or not EventHour(bestDay, False, sunset) then
-      Exit;
-
     cv.Pen.Color := Color;
-    x := DayToX(bestDay);
+    x := DayToX(DayIndex);
+    if not EventHour(DayIndex, True, rise) or
+       not EventHour(DayIndex, False, sunset) then
+    begin
+      // 白夜の日は一日中、極夜の日は線なし
+      if FResults[DayIndex].Kind = sePolarDay then
+      begin
+        cv.MoveTo(x, HourToY(0));
+        cv.LineTo(x, HourToY(HOURS_PER_DAY));
+      end;
+      Exit;
+    end;
+
     cv.MoveTo(x, HourToY(rise));
     if sunset < rise then
     begin
@@ -418,6 +424,41 @@ var
       cv.MoveTo(x, HourToY(0));
     end;
     cv.LineTo(x, HourToY(sunset));
+  end;
+
+  // 日の出（または昼間時間）が最小・最大の日に直線を引く。同じ値なら最初の日とする
+  procedure DrawExtremes(IsDayLength: Boolean; MinColor, MaxColor: TColor);
+  var
+    day, minDay, maxDay: Integer;
+    v, minValue, maxValue: Double;
+  begin
+    minDay := -1;
+    maxDay := -1;
+    minValue := 0;
+    maxValue := 0;
+    for day := 0 to High(FResults) do
+    begin
+      if IsDayLength then
+        v := DayLengthHour(day)
+      else if not EventHour(day, True, v) then
+        Continue;
+
+      if (minDay < 0) or (v < minValue) then
+      begin
+        minDay := day;
+        minValue := v;
+      end;
+      if (maxDay < 0) or (v > maxValue) then
+      begin
+        maxDay := day;
+        maxValue := v;
+      end;
+    end;
+    if minDay < 0 then
+      Exit;
+
+    DrawDayLine(minDay, MinColor);
+    DrawDayLine(maxDay, MaxColor);
   end;
 
 begin
@@ -432,8 +473,8 @@ begin
 
   cv.Pen.Style := psSolid;
   cv.Pen.Width := 3;
-  DrawSunriseExtreme(True, COLOR_RISE_MIN);
-  DrawSunriseExtreme(False, COLOR_RISE_MAX);
+  DrawExtremes(False, COLOR_RISE_MIN, COLOR_RISE_MAX);
+  DrawExtremes(True, COLOR_LENGTH_MIN, COLOR_LENGTH_MAX);
   cv.Pen.Width := 2;
   DrawCurve(True, COLOR_SUNRISE);
   DrawCurve(False, COLOR_SUNSET);
@@ -446,6 +487,8 @@ begin
   cv.Pen.Width := 3;
   DrawLegend('日の出 最小', COLOR_RISE_MIN);
   DrawLegend('日の出 最大', COLOR_RISE_MAX);
+  DrawLegend('昼間 最小', COLOR_LENGTH_MIN);
+  DrawLegend('昼間 最大', COLOR_LENGTH_MAX);
   cv.Pen.Width := 1;
 end;
 

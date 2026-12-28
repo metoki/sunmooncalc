@@ -2,7 +2,7 @@ object Form1: TForm1
   Left = 0
   Top = 0
   Action = FileExit1
-  Caption = #22825#20307#20301#32622#35336#31639
+  Caption = #26085#12398#20986#26085#12398#20837#12426#35336#31639
   ClientHeight = 923
   ClientWidth = 1032
   Color = clBtnFace
