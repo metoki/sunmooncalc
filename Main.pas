@@ -169,18 +169,20 @@ begin
 end;
 
 procedure TForm1.N2Click(Sender: TObject);
-var
-  frm: TForm2;
-begin
 
-  frm := TForm2.Create(nil);
-  frm.Show;
+begin
+  Form2.Show;
 
 end;
 
 // グラフフォームを表示
 procedure TForm1.MenuGraphClick(Sender: TObject);
 begin
+  // 経度と緯度をグラフに渡す（SetTargetDate の描画で使うので先に設定する）
+  Form3.EditLongitude.Text := EditLongitude.Text;
+  Form3.EditLatitude.Text := EditLatitude.Text;
+  // カレンダーで選択中の日付の年を渡し、グラフを描画する
+  Form3.SetTargetDate(CalendarView1.Date);
   Form3.Show;
 end;
 
