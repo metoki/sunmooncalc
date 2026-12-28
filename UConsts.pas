@@ -36,10 +36,11 @@ interface
    BASE_LATITUDE = 35.7362716;       // 観測地の緯度
    BASE_LONGITUDE = 139.6401091;     // 観測地の経度
    RAD = PI / 180; // 1度のラジアン値
-   DATE_FORMAT = 'yyyy/mm/dd';
+   DATE_FORMAT = 'yyyy年m月d日 (ddd)';
    TIME_FORMAT = 'hh:mm';
    DATETIME_FORMAT = 'yyyy/mm/dd hh:mm' ;
-
+   GOOGLE_MAP = 'https://www.google.com/maps/@35.7284318,139.6305656,14z';
+   BING_MAP = 'https://www.bing.com/maps?FORM=Z9LH3&cp=35.725581%7E139.714767&lvl=13';
    // グリニジ平均恒星時を計算するための1900年1月0日正午からの経過日数単位
    UT_DAYS = 36525;
 
