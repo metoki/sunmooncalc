@@ -4,20 +4,20 @@ object Form1: TForm1
   Action = FileExit1
   Caption = #26085#12398#20986#26085#12398#20837#12426#35336#31639
   ClientHeight = 923
-  ClientWidth = 1032
+  ClientWidth = 1067
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -24
+  Font.Height = -19
   Font.Name = 'Segoe UI'
   Font.Style = []
   Menu = MainMenu1
   OnCreate = FormCreate
-  TextHeight = 32
+  TextHeight = 25
   object EdgeBrowser1: TEdgeBrowser
     Left = 0
     Top = 385
-    Width = 1032
+    Width = 1067
     Height = 508
     Align = alClient
     TabOrder = 0
@@ -31,7 +31,7 @@ object Form1: TForm1
   object StatusBar1: TStatusBar
     Left = 0
     Top = 893
-    Width = 1032
+    Width = 1067
     Height = 30
     Panels = <
       item
@@ -51,7 +51,7 @@ object Form1: TForm1
   object GroupBox1: TGroupBox
     Left = 0
     Top = 0
-    Width = 1032
+    Width = 1067
     Height = 385
     Align = alTop
     TabOrder = 2
@@ -59,45 +59,66 @@ object Form1: TForm1
     object Label2: TLabel
       Left = 627
       Top = 84
-      Width = 177
-      Height = 32
+      Width = 139
+      Height = 25
       Caption = #32076#24230' : Longitude'
     end
     object Label3: TLabel
       Left = 627
       Top = 130
-      Width = 155
-      Height = 32
+      Width = 122
+      Height = 25
       Caption = #32239#24230' : Latitude'
     end
     object LabelSunrise: TLabel
       Left = 331
       Top = 84
-      Width = 70
-      Height = 32
+      Width = 56
+      Height = 25
       Caption = #26085#12398#20986
     end
     object LabelTransit: TLabel
       Left = 351
       Top = 130
-      Width = 50
-      Height = 32
+      Width = 40
+      Height = 25
       Caption = #21335#20013
     end
     object LabelSunset: TLabel
       Left = 326
       Top = 184
-      Width = 86
-      Height = 32
+      Width = 69
+      Height = 25
       Caption = #26085#12398#20837#12426
     end
     object LabelSunInfo: TLabel
       Left = 571
       Top = 19
-      Width = 61
-      Height = 32
+      Width = 47
+      Height = 25
       Alignment = taCenter
       Caption = '- - - -'
+    end
+    object LabelMoonrise: TLabel
+      Left = 700
+      Top = 278
+      Width = 56
+      Height = 25
+      Caption = #26376#12398#20986
+    end
+    object LabelMoonset: TLabel
+      Left = 700
+      Top = 314
+      Width = 69
+      Height = 25
+      Caption = #26376#12398#20837#12426
+    end
+    object LabelMoonAge: TLabel
+      Left = 700
+      Top = 350
+      Width = 40
+      Height = 25
+      Caption = #26376#40802
     end
     object SpeedButton1: TSpeedButton
       Left = 818
@@ -129,12 +150,12 @@ object Form1: TForm1
       Font.Style = []
       HeaderInfo.DaysOfWeekFont.Charset = DEFAULT_CHARSET
       HeaderInfo.DaysOfWeekFont.Color = clRed
-      HeaderInfo.DaysOfWeekFont.Height = -4
+      HeaderInfo.DaysOfWeekFont.Height = -1
       HeaderInfo.DaysOfWeekFont.Name = 'Segoe UI'
       HeaderInfo.DaysOfWeekFont.Style = []
       HeaderInfo.Font.Charset = DEFAULT_CHARSET
       HeaderInfo.Font.Color = clWindowText
-      HeaderInfo.Font.Height = -4
+      HeaderInfo.Font.Height = -1
       HeaderInfo.Font.Name = 'Segoe UI'
       HeaderInfo.Font.Style = []
       HeaderInfo.OnDrawDayOfWeek = CalendarView1DrawDayOfWeek
@@ -147,7 +168,7 @@ object Form1: TForm1
       Left = 818
       Top = 84
       Width = 159
-      Height = 40
+      Height = 33
       Alignment = taRightJustify
       TabOrder = 1
       Text = '139.6401091'
@@ -156,7 +177,7 @@ object Form1: TForm1
       Left = 818
       Top = 130
       Width = 162
-      Height = 40
+      Height = 33
       Alignment = taRightJustify
       TabOrder = 2
       Text = '35.7362716'
@@ -166,7 +187,7 @@ object Form1: TForm1
       Top = 14
       Width = 200
       Height = 43
-      Caption = #26085#12398#20986#12539#26085#12398#20837#12426
+      Caption = #26085#12392#26376#12398#20986#20837#12426
       TabOrder = 3
       OnClick = ButtonSunRiseSetClick
     end
@@ -174,7 +195,7 @@ object Form1: TForm1
       Left = 435
       Top = 80
       Width = 150
-      Height = 40
+      Height = 33
       Alignment = taCenter
       ReadOnly = True
       TabOrder = 4
@@ -183,7 +204,7 @@ object Form1: TForm1
       Left = 435
       Top = 130
       Width = 150
-      Height = 40
+      Height = 33
       Alignment = taCenter
       ReadOnly = True
       TabOrder = 5
@@ -192,7 +213,7 @@ object Form1: TForm1
       Left = 435
       Top = 180
       Width = 150
-      Height = 40
+      Height = 33
       Alignment = taCenter
       ReadOnly = True
       TabOrder = 6
@@ -223,10 +244,37 @@ object Form1: TForm1
       Left = 331
       Top = 235
       Width = 657
-      Height = 40
+      Height = 33
       Color = clCream
       ReadOnly = True
       TabOrder = 10
+    end
+    object EditMoonrise: TEdit
+      Left = 818
+      Top = 274
+      Width = 150
+      Height = 33
+      Alignment = taCenter
+      ReadOnly = True
+      TabOrder = 11
+    end
+    object EditMoonset: TEdit
+      Left = 818
+      Top = 310
+      Width = 150
+      Height = 33
+      Alignment = taCenter
+      ReadOnly = True
+      TabOrder = 12
+    end
+    object EditMoonAge: TEdit
+      Left = 818
+      Top = 346
+      Width = 150
+      Height = 33
+      Alignment = taCenter
+      ReadOnly = True
+      TabOrder = 13
     end
   end
   object MainMenu1: TMainMenu
