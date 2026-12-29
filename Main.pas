@@ -57,6 +57,12 @@ type
     RadioButton2: TRadioButton;
     EditSuninfo: TEdit;
     MenuGraph: TMenuItem;
+    LabelMoonrise: TLabel;
+    EditMoonrise: TEdit;
+    LabelMoonset: TLabel;
+    EditMoonset: TEdit;
+    LabelMoonAge: TLabel;
+    EditMoonAge: TEdit;
 
     procedure ButtonSunRiseSetClick(Sender: TObject);
     procedure X1Click(Sender: TObject);
@@ -78,6 +84,7 @@ type
     procedure SetMapUrl(mapUrl:TMapUrl);
     property  MapUrl:TMapUrl read FMapUrl write SetMapUrl;
     function ExtractLocationFromUrl(url:String;map:TMapProvider):TLocation;
+    procedure ShowMoonRiseSet(Lat, Lon: Double);
 
   public
     { Public 宣言 }
@@ -89,7 +96,7 @@ var
   Form1: TForm1;
 
 implementation
- uses UConvert,UConsts,USunRiseSet,CalcForm, GraphForm;
+ uses UConvert,UConsts,USunRiseSet,UMoonRiseSet,CalcForm, GraphForm;
 {$R *.dfm}
 
 
@@ -302,6 +309,41 @@ begin
     [FormatDateTime(DATE_FORMAT, CalendarView1.Date)]);
   EditSuninfo.Text := Format('南中高度 %.2f°  赤緯 %.4f°  均時差 %.2f分',
     [r.TransitAltitude, r.Declination, r.EquationOfTime]);
+
+  ShowMoonRiseSet(lat, lon);
+end;
+
+// カレンダーで選択中の日付の月の出・月の入り・月齢を表示する
+procedure TForm1.ShowMoonRiseSet(Lat, Lon: Double);
+var
+  r: TMoonRiseSetResult;
+  noEvent: string;
+begin
+  // 日本標準時(UTC+9)で計算
+  r := TMoonRiseSet.Calc(CalendarView1.Date, Lat, Lon, 9.0);
+
+  // 月の出・月の入りの片方だけがない日は珍しくない。両方ないのは高緯度だけ
+  if r.HasRise or r.HasSet then
+    noEvent := 'なし'
+  else if r.AboveAtStart then
+    noEvent := '沈まない'
+  else
+    noEvent := '昇らない';
+
+  if r.HasRise then
+    EditMoonrise.Text := FormatDateTime('hh:nn:ss', r.Moonrise)
+  else
+    EditMoonrise.Text := noEvent;
+
+  if r.HasSet then
+    EditMoonset.Text := FormatDateTime('hh:nn:ss', r.Moonset)
+  else
+    EditMoonset.Text := noEvent;
+
+  // 月齢と輝面比（光って見える割合）は正午の値
+  EditMoonAge.Text := Format('%.1f（%.0f%%）',
+    [TMoonRiseSet.Age(CalendarView1.Date, 9.0),
+     TMoonRiseSet.IlluminatedFraction(CalendarView1.Date, 9.0) * 100]);
 end;
 
 procedure TForm1.SpeedButton1Click(Sender: TObject);

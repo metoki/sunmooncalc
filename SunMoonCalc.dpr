@@ -7,7 +7,8 @@ uses
   UConvert in 'UConvert.pas',
   USunRiseSet in 'USunRiseSet.pas',
   CalcForm in 'CalcForm.pas' {Form2},
-  GraphForm in 'GraphForm.pas' {Form3};
+  GraphForm in 'GraphForm.pas' {Form3},
+  UMoonRiseSet in 'UMoonRiseSet.pas';
 
 {$R *.res}
 
