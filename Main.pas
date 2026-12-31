@@ -63,6 +63,7 @@ type
     EditMoonset: TEdit;
     LabelMoonAge: TLabel;
     EditMoonAge: TEdit;
+    MenuSphere: TMenuItem;
 
     procedure ButtonSunRiseSetClick(Sender: TObject);
     procedure X1Click(Sender: TObject);
@@ -78,6 +79,7 @@ type
     procedure RadioButton1Click(Sender: TObject);
     procedure RadioButton2Click(Sender: TObject);
     procedure MenuGraphClick(Sender: TObject);
+    procedure MenuSphereClick(Sender: TObject);
   private
     { Private 宣言 }
     FMapUrl:TMapUrl;
@@ -96,7 +98,7 @@ var
   Form1: TForm1;
 
 implementation
- uses UConvert,UConsts,USunRiseSet,UMoonRiseSet,CalcForm, GraphForm;
+ uses UConvert,UConsts,USunRiseSet,UMoonRiseSet,CalcForm, GraphForm, SphereForm;
 {$R *.dfm}
 
 
@@ -180,6 +182,15 @@ procedure TForm1.N2Click(Sender: TObject);
 begin
   Form2.Show;
 
+end;
+
+// 観測地点から見た天球を表示
+procedure TForm1.MenuSphereClick(Sender: TObject);
+begin
+  Form4.SetObservation(CalendarView1.Date,
+    StrToFloatDef(EditLatitude.Text, BASE_LATITUDE),
+    StrToFloatDef(EditLongitude.Text, BASE_LONGITUDE));
+  Form4.Show;
 end;
 
 // グラフフォームを表示

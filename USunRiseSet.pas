@@ -47,6 +47,12 @@ type
     /// </summary>
     class function Calc(ADate: TDateTime; Latitude, Longitude: Double;
       TimeZone: Double = 9.0): TSunRiseSetResult; static;
+
+    /// <summary>
+    ///  地方時 ATime の太陽の中心の方位（北 0°、東回り）と高度[度]。大気差は含まない
+    /// </summary>
+    class procedure Horizontal(ATime: TDateTime; Latitude, Longitude, TimeZone: Double;
+      out Azimuth, Altitude: Double); static;
   end;
 
 implementation
@@ -121,6 +127,27 @@ begin
     HA := RadToDeg(ArcCos(CosH));
     Result := 0;
   end;
+end;
+
+class procedure TSunRiseSet.Horizontal(ATime: TDateTime;
+  Latitude, Longitude, TimeZone: Double; out Azimuth, Altitude: Double);
+var
+  UtcTime: TDateTime;
+  Decl, EqT, HA: Double;
+begin
+  UtcTime := ATime - TimeZone / HoursPerDay;
+  SolarParams(DateTimeToJulianDate(UtcTime), Decl, EqT);
+
+  // 時角（南中を 0 とし、西へ向かって正）。360°の差は三角関数に影響しない
+  HA := DegToRad((Frac(UtcTime) * MinsPerDay + 4.0 * Longitude + EqT - 720.0) / 4.0);
+  Decl := DegToRad(Decl);
+  Latitude := DegToRad(Latitude);
+  Altitude := RadToDeg(ArcSin(EnsureRange(Sin(Latitude) * Sin(Decl)
+    + Cos(Latitude) * Cos(Decl) * Cos(HA), -1.0, 1.0)));
+  Azimuth := RadToDeg(ArcTan2(-Cos(Decl) * Sin(HA),
+    Sin(Decl) * Cos(Latitude) - Cos(Decl) * Cos(HA) * Sin(Latitude)));
+  if Azimuth < 0 then
+    Azimuth := Azimuth + 360.0;
 end;
 
 class function TSunRiseSet.Calc(ADate: TDateTime; Latitude, Longitude: Double;
