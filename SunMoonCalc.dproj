@@ -139,6 +139,14 @@
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="UMoonRiseSet.pas"/>
+        <DCCReference Include="SphereForm.pas">
+            <Form>Form4</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Unit5.pas">
+            <Form>Form5</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <None Include=".gitignore"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>

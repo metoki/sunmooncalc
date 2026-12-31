@@ -28,6 +28,8 @@ type
 
   TMoonRiseSet = class
   private
+    class procedure GeocentricHorizontal(JD, Latitude, Longitude: Double;
+      out Azimuth, Altitude, Parallax: Double); static;
     class function HeightAboveHorizon(JD, Latitude, Longitude: Double): Double; static;
     class function Elongation(JDE: Double): Double; static;
   public
@@ -56,6 +58,13 @@ type
     ///  ADate の地方時正午における輝面比（月面のうち光って見える割合。0:新月 ～ 1:満月）
     /// </summary>
     class function IlluminatedFraction(ADate: TDateTime; TimeZone: Double = 9.0): Double; static;
+
+    /// <summary>
+    ///  地方時 ATime に観測地点から見た月の中心の方位（北 0°、東回り）と高度[度]。
+    ///  地平視差を含み、大気差は含まない
+    /// </summary>
+    class procedure Horizontal(ATime: TDateTime; Latitude, Longitude, TimeZone: Double;
+      out Azimuth, Altitude: Double); static;
   end;
 
 implementation
@@ -200,14 +209,14 @@ begin
   Distance := 385000.56 + SumR / 1000;
 end;
 
-// 世界時のユリウス日 JD における、出入りの基準高度から測った月の中心の高度[度]。
-// 正なら地平線上、負なら地平線下
-class function TMoonRiseSet.HeightAboveHorizon(JD, Latitude, Longitude: Double): Double;
+// 世界時のユリウス日 JD における、地球の中心を基準とした月の方位・高度と地平視差[度]
+class procedure TMoonRiseSet.GeocentricHorizontal(JD, Latitude, Longitude: Double;
+  out Azimuth, Altitude, Parallax: Double);
 const
   DELTA_T = 69.0 / SecsPerDay; // 力学時と世界時の差（2020年代の値）
   EARTH_RADIUS = 6378.14;      // 地球の赤道半径 [km]
 var
-  T, Lambda, Beta, Distance, Eps, RA, Decl, Sidereal, HA, Altitude, Parallax: Double;
+  T, Lambda, Beta, Distance, Eps, RA, Decl, Sidereal, HA: Double;
 begin
   Position(JD + DELTA_T, Lambda, Beta, Distance);
   Lambda := DegToRad(Lambda);
@@ -224,11 +233,35 @@ begin
     + 0.000387933 * T * T, 360.0);
   HA := DegToRad(Sidereal + Longitude) - RA;
   Latitude := DegToRad(Latitude);
-  Altitude := ArcSin(EnsureRange(Sin(Latitude) * Sin(Decl)
-    + Cos(Latitude) * Cos(Decl) * Cos(HA), -1.0, 1.0));
+  Altitude := RadToDeg(ArcSin(EnsureRange(Sin(Latitude) * Sin(Decl)
+    + Cos(Latitude) * Cos(Decl) * Cos(HA), -1.0, 1.0)));
+  Azimuth := RadToDeg(ArcTan2(-Cos(Decl) * Sin(HA),
+    Sin(Decl) * Cos(Latitude) - Cos(Decl) * Cos(HA) * Sin(Latitude)));
+  if Azimuth < 0 then
+    Azimuth := Azimuth + 360.0;
 
-  Parallax := ArcSin(EARTH_RADIUS / Distance);
-  Result := RadToDeg(Altitude - Parallax) + REFRACTION;
+  Parallax := RadToDeg(ArcSin(EARTH_RADIUS / Distance));
+end;
+
+// 世界時のユリウス日 JD における、出入りの基準高度から測った月の中心の高度[度]。
+// 正なら地平線上、負なら地平線下
+class function TMoonRiseSet.HeightAboveHorizon(JD, Latitude, Longitude: Double): Double;
+var
+  Azimuth, Altitude, Parallax: Double;
+begin
+  GeocentricHorizontal(JD, Latitude, Longitude, Azimuth, Altitude, Parallax);
+  Result := Altitude - Parallax + REFRACTION;
+end;
+
+class procedure TMoonRiseSet.Horizontal(ATime: TDateTime;
+  Latitude, Longitude, TimeZone: Double; out Azimuth, Altitude: Double);
+var
+  Parallax: Double;
+begin
+  GeocentricHorizontal(DateTimeToJulianDate(ATime) - TimeZone / HoursPerDay,
+    Latitude, Longitude, Azimuth, Altitude, Parallax);
+  // 地表から見ると、視差の分だけ低く見える（天頂では 0、地平線で最大）
+  Altitude := Altitude - Parallax * Cos(DegToRad(Altitude));
 end;
 
 // 力学時のユリウス日 JDE における月と太陽の黄経差[度]（0～360、0 が朔）

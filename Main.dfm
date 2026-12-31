@@ -25,7 +25,7 @@ object Form1: TForm1
     TargetCompatibleBrowserVersion = '117.0.2045.28'
     UserDataFolder = '%LOCALAPPDATA%\bds.exe.WebView2'
     OnSourceChanged = EdgeBrowser1SourceChanged
-    ExplicitWidth = 1026
+    ExplicitWidth = 1061
     ExplicitHeight = 491
   end
   object StatusBar1: TStatusBar
@@ -46,7 +46,7 @@ object Form1: TForm1
         Width = 400
       end>
     ExplicitTop = 876
-    ExplicitWidth = 1026
+    ExplicitWidth = 1061
   end
   object GroupBox1: TGroupBox
     Left = 0
@@ -55,7 +55,7 @@ object Form1: TForm1
     Height = 385
     Align = alTop
     TabOrder = 2
-    ExplicitWidth = 1026
+    ExplicitWidth = 1061
     object Label2: TLabel
       Left = 627
       Top = 84
@@ -299,6 +299,10 @@ object Form1: TForm1
       object MenuGraph: TMenuItem
         Caption = #12464#12521#12501
         OnClick = MenuGraphClick
+      end
+      object MenuSphere: TMenuItem
+        Caption = #22825#29699
+        OnClick = MenuSphereClick
       end
     end
   end
