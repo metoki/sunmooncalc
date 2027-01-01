@@ -57,15 +57,15 @@ object Form1: TForm1
     TabOrder = 2
     ExplicitWidth = 1061
     object Label2: TLabel
-      Left = 627
-      Top = 84
+      Left = 661
+      Top = 14
       Width = 139
       Height = 25
       Caption = #32076#24230' : Longitude'
     end
     object Label3: TLabel
-      Left = 627
-      Top = 130
+      Left = 661
+      Top = 58
       Width = 122
       Height = 25
       Caption = #32239#24230' : Latitude'
@@ -91,14 +91,6 @@ object Form1: TForm1
       Height = 25
       Caption = #26085#12398#20837#12426
     end
-    object LabelSunInfo: TLabel
-      Left = 571
-      Top = 19
-      Width = 47
-      Height = 25
-      Alignment = taCenter
-      Caption = '- - - -'
-    end
     object LabelMoonrise: TLabel
       Left = 700
       Top = 278
@@ -121,11 +113,11 @@ object Form1: TForm1
       Caption = #26376#40802
     end
     object SpeedButton1: TSpeedButton
-      Left = 818
-      Top = 24
+      Left = 542
+      Top = 14
       Width = 113
       Height = 33
-      Caption = #24231#27161#35373#23450
+      Caption = #35251#28204#28857
       OnClick = SpeedButton1Click
     end
     object RadioGroup1: TRadioGroup
@@ -165,8 +157,8 @@ object Form1: TForm1
       TodayColor = clBlue
     end
     object EditLongitude: TEdit
-      Left = 818
-      Top = 84
+      Left = 845
+      Top = 19
       Width = 159
       Height = 33
       Alignment = taRightJustify
@@ -174,8 +166,8 @@ object Form1: TForm1
       Text = '139.6401091'
     end
     object EditLatitude: TEdit
-      Left = 818
-      Top = 130
+      Left = 842
+      Top = 58
       Width = 162
       Height = 33
       Alignment = taRightJustify
@@ -275,6 +267,13 @@ object Form1: TForm1
       Alignment = taCenter
       ReadOnly = True
       TabOrder = 13
+    end
+    object MemoSunMoonInfo: TMemo
+      Left = 661
+      Top = 126
+      Width = 343
+      Height = 89
+      TabOrder = 14
     end
   end
   object MainMenu1: TMainMenu

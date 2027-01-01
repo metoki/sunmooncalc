@@ -24,6 +24,8 @@ uses
      Url : string;
   end;
 
+
+
 type
   TForm1 = class(TForm)
     EdgeBrowser1: TEdgeBrowser;
@@ -48,7 +50,6 @@ type
     EditTransit: TEdit;
     LabelSunset: TLabel;
     EditSunset: TEdit;
-    LabelSunInfo: TLabel;
     hyouji1: TMenuItem;
     N2: TMenuItem;
     SpeedButton1: TSpeedButton;
@@ -64,6 +65,7 @@ type
     LabelMoonAge: TLabel;
     EditMoonAge: TEdit;
     MenuSphere: TMenuItem;
+    MemoSunMoonInfo: TMemo;
 
     procedure ButtonSunRiseSetClick(Sender: TObject);
     procedure X1Click(Sender: TObject);
@@ -296,28 +298,28 @@ begin
 
   // 日本標準時(UTC+9)で計算
   r := TSunRiseSet.Calc(CalendarView1.Date, lat, lon, 9.0);
-
-  EditTransit.Text := FormatDateTime('hh:nn:ss', r.Transit);
+  MemoSunMoonInfo.Lines.Add(Format('%s',
+    [FormatDateTime(DATE_FORMAT, CalendarView1.Date)]));
+  MemoSunMoonInfo.Lines.Add(FormatDateTime('南中 hh:nn:ss', r.Transit));
   case r.Kind of
     seNormal:
       begin
-        EditSunrise.Text := FormatDateTime('hh:nn:ss', r.Sunrise);
-        EditSunset.Text  := FormatDateTime('hh:nn:ss', r.Sunset);
+        MemoSunMoonInfo.Lines.Add(FormatDateTime('日の出 hh:nn:ss', r.Sunrise));
+        MemoSunMoonInfo.Lines.Add(FormatDateTime('日の入りhh:nn:ss', r.Sunset));
       end;
     sePolarDay:
       begin
-        EditSunrise.Text := '白夜';
-        EditSunset.Text  := '白夜';
+        MemoSunMoonInfo.Lines.Add('白夜');
+        MemoSunMoonInfo.Lines.Add('白夜');
       end;
     sePolarNight:
       begin
-        EditSunrise.Text := '極夜';
-        EditSunset.Text  := '極夜';
+        MemoSunMoonInfo.Lines.Add('極夜');
+        MemoSunMoonInfo.Lines.Add('極夜');
       end;
   end;
 
-  LabelSunInfo.Caption := Format('%s',
-    [FormatDateTime(DATE_FORMAT, CalendarView1.Date)]);
+
   EditSuninfo.Text := Format('南中高度 %.2f°  赤緯 %.4f°  均時差 %.2f分',
     [r.TransitAltitude, r.Declination, r.EquationOfTime]);
 

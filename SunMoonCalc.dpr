@@ -10,7 +10,8 @@ uses
   GraphForm in 'GraphForm.pas' {Form3},
   UMoonRiseSet in 'UMoonRiseSet.pas',
   SphereForm in 'SphereForm.pas' {Form4},
-  Unit5 in 'Unit5.pas' {Form5};
+  Unit5 in 'Unit5.pas' {Form5},
+  UResultInfo in 'UResultInfo.pas';
 
 {$R *.res}
 
